@@ -57,6 +57,12 @@ case "$platform" in
     if grep -q 'minifyEnabled true' "$app_gradle" && ! grep -q 'shrinkResources' "$app_gradle"; then
       sed -i -E 's/^([[:space:]]*)minifyEnabled true$/&\n\1shrinkResources true/' "$app_gradle"
     fi
+    # The Capacitor app template's -Xmx1536m is too small for packaging this app (intermittent packageRelease failures).
+    if grep -q '^org.gradle.jvmargs=' android/gradle.properties; then
+      sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g/' android/gradle.properties
+    else
+      echo 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g' >> android/gradle.properties
+    fi
     cd android
     ./gradlew build test
     ;;
