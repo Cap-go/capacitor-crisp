@@ -116,7 +116,7 @@ Privacy - Microphone Usage Description (NSMicrophoneUsageDescription)
 
 Privacy - Photo Library Additions Usage Description (NSPhotoLibraryAddUsageDescription)
 
-to your app's Info.plist. The camera and microphone keys are required: without them the Crisp SDK shows a "not fully configured" screen instead of the chat, in debug and release builds. If your app disables that warning in the Crisp SDK, iOS terminates the app as soon as a user takes a photo, records a voice message or starts a call.
+to your app's Info.plist. The camera and microphone keys are required: without them the Crisp SDK shows a "not fully configured" screen instead of the chat, in debug and release builds. If your app disables that warning in the Crisp SDK, iOS terminates the app as soon as a user takes a photo, records a voice message or starts a call, or an operator starts a call from the Crisp inbox.
 
 ### Android Integration
 Nothing special to do for the chatbox itself.
