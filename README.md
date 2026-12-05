@@ -108,13 +108,15 @@ CapacitorCrisp.configure({websiteID: '******-****-****-****-********'})
 ```
 ### iOS
 
-To enable your users to take and upload photos to the chat as well as download photos to their photo library, add :
+To enable your users to take and upload photos, record voice messages and join calls in the chat, as well as download photos to their photo library, add :
 
 Privacy - Camera Usage Description (NSCameraUsageDescription)
 
-Privacy - Photo Library Additions Usage Description (NSPhotoLibraryAddUsageDescription) 
+Privacy - Microphone Usage Description (NSMicrophoneUsageDescription)
 
-to your app's Info.plist.
+Privacy - Photo Library Additions Usage Description (NSPhotoLibraryAddUsageDescription)
+
+to your app's Info.plist. The camera and microphone keys are required: without them the Crisp SDK shows a "not fully configured" screen instead of the chat, in debug and release builds. If your app disables that warning in the Crisp SDK, iOS terminates the app as soon as a user takes a photo, records a voice message or starts a call, or an operator starts a call from the Crisp inbox.
 
 ### Android Integration
 Nothing special to do for the chatbox itself.
@@ -708,6 +710,8 @@ Used to visually categorize events in the Crisp dashboard.
 
 Construct a type with a set of properties K of type T
 
-<code>{ [P in K]: T; }</code>
+<code>{
+ [P in K]: T;
+ }</code>
 
 </docgen-api>
