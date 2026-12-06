@@ -30,6 +30,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Key features
 
+- **Foldable ready**: tested on iPhone Duo. See [Foldables, tablets and split screen](#foldables-tablets-and-split-screen).
 - **Messenger**: `configure()` with your website ID, then `openMessenger()`.
 - **User data**: `setUser()`, `setCompany()`, `setTokenID()`, `setSegment()` and custom `setString()` or `setInt()` fields.
 - **Events and messages**: `pushEvent()`, `sendMessage()` and listeners like `messageReceived` and `chatOpened`.
@@ -77,6 +78,12 @@ Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compil
 
 No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
+## Foldables, tablets and split screen
+
+On iPhone Duo, the Crisp chat sheet opens on both the folded cover screen and the unfolded inner screen, and re-lays out if the device folds or unfolds while it is open. This was tested with a placeholder website ID, so the sheet showed Crisp's "Error starting chat" screen; a live conversation has not been tested on a foldable yet. Android foldables have not been tested yet.
+
+- **iPhone Duo**: tested on the iPhone Duo simulator (iOS 27.2) on the folded cover screen, the unfolded inner screen, and through a live fold and unfold.
+
 ## Install
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
@@ -108,13 +115,15 @@ CapacitorCrisp.configure({websiteID: '******-****-****-****-********'})
 ```
 ### iOS
 
-To enable your users to take and upload photos to the chat as well as download photos to their photo library, add :
+To enable your users to take and upload photos, record voice messages and join calls in the chat, as well as download photos to their photo library, add :
 
 Privacy - Camera Usage Description (NSCameraUsageDescription)
 
-Privacy - Photo Library Additions Usage Description (NSPhotoLibraryAddUsageDescription) 
+Privacy - Microphone Usage Description (NSMicrophoneUsageDescription)
 
-to your app's Info.plist.
+Privacy - Photo Library Additions Usage Description (NSPhotoLibraryAddUsageDescription)
+
+to your app's Info.plist. The camera and microphone keys are required: without them the Crisp SDK shows a "not fully configured" screen instead of the chat, in debug and release builds. If your app disables that warning in the Crisp SDK, iOS terminates the app as soon as a user takes a photo, records a voice message or starts a call, or an operator starts a call from the Crisp inbox.
 
 ### Android Integration
 Nothing special to do for the chatbox itself.
@@ -708,6 +717,8 @@ Used to visually categorize events in the Crisp dashboard.
 
 Construct a type with a set of properties K of type T
 
-<code>{ [P in K]: T; }</code>
+<code>{
+ [P in K]: T;
+ }</code>
 
 </docgen-api>
