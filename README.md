@@ -80,7 +80,7 @@ No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Foldables, tablets and split screen
 
-On iPhone Duo, the Crisp chat opens on both the folded cover screen and the unfolded inner screen, and re-lays out if the device folds or unfolds while the chat is open. Android foldables have not been tested yet.
+On iPhone Duo, the Crisp chat sheet opens on both the folded cover screen and the unfolded inner screen, and re-lays out if the device folds or unfolds while it is open. This was tested with a placeholder website ID, so the sheet showed Crisp's "Error starting chat" screen; a live conversation has not been tested on a foldable yet. Android foldables have not been tested yet.
 
 - **iPhone Duo**: tested on the iPhone Duo simulator (iOS 27.2) on the folded cover screen, the unfolded inner screen, and through a live fold and unfold.
 
