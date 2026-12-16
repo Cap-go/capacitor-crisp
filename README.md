@@ -1,6 +1,10 @@
-# capacitor-crisp
+# Capacitor Crisp Plugin: Native Crisp Live Chat for iOS and Android
+
+<a id="capacitor-crisp"></a>
 
 Add Crisp live chat to your Capacitor app with the native Crisp SDKs. Open the messenger, identify users, push events and handle Crisp push notifications on iOS and Android.
+
+`@capgo/capacitor-crisp` is a Capacitor plugin for iOS and Android, usable in Ionic and plain Capacitor apps. On the web it loads the Crisp chatbox script instead, and the push notification helpers are not available there.
 
 <a href="https://capgo.app/?ref=plugin_crisp"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-crisp" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -38,7 +42,9 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Sessions**: `reset()` clears the current session.
 - **Platforms**: iOS and Android. Native Crisp SDKs on iOS and Android. Push helpers are not available on web.
 
-## Why Capacitor Crisp?
+<a id="why-capacitor-crisp"></a>
+
+## Why use this Capacitor Crisp plugin?
 
 The only free Capacitor plugin for integrating Crisp.chat's native SDK into your mobile apps. Crisp is a powerful customer support and messaging platform, and this plugin provides:
 
@@ -51,9 +57,11 @@ Perfect for apps needing customer support, helpdesk functionality, or user engag
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/crisp/
+Read the full [Capacitor Crisp plugin documentation](https://capgo.app/docs/plugins/crisp/) on the Capgo docs, or start with the [Capacitor Crisp getting started guide](https://capgo.app/docs/plugins/crisp/getting-started/).
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -65,18 +73,7 @@ The most complete doc is available here: https://capgo.app/docs/plugins/crisp/
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
-
-v9 of `@capgo/capacitor-crisp` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-crisp@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
+Upgrading an existing app from v8? Read [Migrating from v8 to v9](#migrating-from-v8-to-v9) before you run the install command, because v9 needs Capacitor 9 installed in the same step.
 
 ## Foldables, tablets and split screen
 
@@ -84,7 +81,9 @@ On iPhone Duo, the Crisp chat sheet opens on both the folded cover screen and th
 
 - **iPhone Duo**: tested on the iPhone Duo simulator (iOS 27.2) on the folded cover screen, the unfolded inner screen, and through a live fold and unfold.
 
-## Install
+<a id="install"></a>
+
+## Install the Capacitor Crisp plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -233,14 +232,31 @@ func application(_ application: UIApplication,
 ```
 
 
-## Open chatbox
+<a id="open-chatbox"></a>
+
+## Open the Crisp chatbox
 
 ```
 import { CapacitorCrisp } from '@capgo/capacitor-crisp';
 
 CapacitorCrisp.openMessenger()
 ```
-## API
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-crisp` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-crisp@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
+<a id="api"></a>
+
+## Capacitor Crisp plugin API
 
 <docgen-index>
 
